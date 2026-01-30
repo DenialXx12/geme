@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Magic</title>
+    <link rel="stylesheet" href="/normalize.css">
+    <link rel="stylesheet" href="/gems/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bilbo+Swash+Caps&family=Cormorant+Upright:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Italiana&family=Jura:wght@300..700&family=Kaushan+Script&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Oswald:wght@200..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto+Slab:wght@100..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Sacramento&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&family=Teko:wght@300..700&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Zen+Dots&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/modern-normalize/3.0.1/modern-normalize.min.css" integrity="sha512-q6WgHqiHlKyOqslT/lgBgodhd03Wp4BEqKeW6nNtlOY4quzyG3VoQKFrieaCeSnuVseNKRGpGeDU3qPmabCANg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="/script.js" defer></script>
+    <link rel="stylesheet" href="symbols.svg">
+</head>
+<body>
+    <header class="header">
+        <div class="modal is-open" id="modal">
+            <div class="modal__backdrop"></div>
+
+            <div class="modal__content">
+
+                <button class="modal__close">✕</button>
+
+                <p class="modal__text">
+                    <span class="modal__text-hello">Привіт!</span> Ви потрапили на сайт інтерактивних ігор та завдань.
+                    Сподіваємось, що вам сподобається і ви отримаєте позитивні емоції!
+                    Бажаємо вам гарно провести час!
+                </p>
+
+                <p class="modal__label">Введіть своє імʼя</p>
+                <input type="text" placeholder="Ваше ім'я..." class="modal__input">
+
+                <button class="modal__save">Зберегти</button>
+
+                <div class="modal__icons">
+                    <svg class="modal__svg sword" width="30" height="30">
+                        <use href="./symbols.svg#sword"></use>
+                    </svg>
+
+                    <svg class="modal__svg puzzle" width="30" height="30">
+                        <use href="./symbols.svg#puzzle"></use>
+                    </svg>
+
+                    <svg class="modal__svg tictactoe" width="30" height="30">
+                        <use href="./symbols.svg#tictactoe"></use>
+                    </svg>
+
+                    <svg class="modal__svg gamedev" width="30" height="30">
+                        <use href="./symbols.svg#gamedev"></use>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="container__header-footer"> 
+
+            <div class="header__content">
+                <div class="header__logo"> 
+                    <svg class="" width="30" height="30">
+                        <use href="./symbols.svg#logo"></use>
+                    </svg>
+                    <p class="logo__text">Coding<span class="logo__text-highlight">Magic</span> </p>
+                </div>
+
+<ul class="header__links-list">
+    <li>
+        <a class="header__links header__links--interactive" href="#">
+            Інтерактив  
+            <svg width="9" height="5">
+                <use href="./symbols.svg#arow"></use>
+            </svg>
+        </a>
+
+        <ul class="header__submenu" id="interactiveSubmenu">
+            <li class="header__submenu-item">
+                <a class="header__submenu-link" data-type="numerical" href="#">Числовий</a>
+            </li>
+            <li class="header__submenu-item">
+                <a class="header__submenu-link" data-type="game" href="#">Ігровий</a>
+            </li>
+            <li class="header__submenu-item">
+                <a class="header__submenu-link" data-type="acquaintance" href="#">Ознайомчий</a>
+            </li>
+        </ul>
+    </li>
+
+    <li><a class="header__links" href="#">Наша команда</a></li>
+    <li><a class="header__links" href="#">Контакти</a></li>
+</ul>
+
+<div class="header__user-block">
+    <img class="switch__mode" src="/svg/switch__day.svg" alt="switch__day">
+    <p class="header__user-name" id="userName"></p>
+</div>
+    </header>
+
+    <main>
+        <h1 class="main__title">Популярні інтерактивні ігри</h1>
+
+<section data-category="numerical" class="container">
+    <div class="decor__line"></div>
+    <div>
+        <h2 class="age__check-title">Перевір в який рік ти народився</h2>
+
+        <div class="age__check-content">
+            <div class="age__check-controls">
+                <input
+                    class="age__check-input"
+                    placeholder="Введіть рік народження"
+                    type="text"
+                >
+                <button class="age__check-btn">
+                    <svg width="35" height="35">
+                        <use href="./symbols.svg#search"></use>
+                    </svg>
+                </button>
+            </div>
+
+            <p class="age__check-answer"></p>
+        </div>
+    </div>
+</section>
+
+<section data-category="numerical" class="container">
+    <div class="decor__line"></div>
+
+    <h2 class="guess-number__title">
+        Вгадай число, яке загадав комп’ютер
+    </h2>
+
+    <div class="guess-number__content">
+        <div class="guess-number__controls">
+            <input
+                class="guess-number__input"
+                placeholder="Введіть число"
+                type="text"
+            >
+            <button class="guess-number__btn">
+                <svg width="35" height="35">
+                    <use href="./symbols.svg#search"></use>
+                </svg>
+            </button>
+        </div>
+
+        <p class="guess-number__answer"></p>
+    </div>
+</section>
+
+<section data-category="game" class="container">
+    <div class="decor__line"></div>
+
+    <h2 class="rps__title">Камінь - Ножиці - Папір</h2>
+
+    <div class="rps__wrapper">
+
+        <ul class="rps__btn-list">
+            <li>
+                <button data-choice="Камінь" class="rps__btn-user">
+                    <img src="/svg/rock.svg" alt="Rock" width="40" height="40">
+                </button>
+            </li>
+            <li>
+                <button data-choice="Ножиці" class="rps__btn-user">
+                    <img src="/svg/scissors.svg" alt="Scissors" width="40" height="40">
+                </button>
+            </li>
+            <li>
+                <button data-choice="Папір" class="rps__btn-user">
+                    <img src="/svg/paper.svg" alt="Paper" width="40" height="40">
+                </button>
+            </li>
+        </ul>
+
+        <div class="rps__stats">
+            <p class="rps__stats-text computer__stats">Комп'ютер - </p>
+            <p class="rps__stats-text user__stats">Ви - </p>
+            <p class="rps__stats-text draw">Нічия - </p>
+        </div>
+
+        <p class="rps__result"></p>
+
+        <button class="rps__btn-check">Зіграти</button>
+
+    </div>
+</section>
+
+<section data-category="numerical" class="container">
+    <div class="decor__line"></div>
+
+    <h2 class="calc__title">Калькулятор</h2>
+
+    <div class="calc__wrapper">
+        <input
+            placeholder="Введіть число"
+            class="calc__input input-primary"
+            type="number"
+        >
+
+        <div>
+            <ul class="calc__operators-list">
+                <li><button data-action="plus" class="calc__operator">+</button></li>
+                <li><button data-action="multiplication" class="calc__operator">*</button></li>
+                <li><button data-action="minus" class="calc__operator">-</button></li>
+                <li><button data-action="division" class="calc__operator">/</button></li>
+            </ul>
+        </div>
+
+        <input
+            placeholder="Введіть число"
+            class="calc__input input-secondary"
+            type="number"
+        >
+
+        <button data-action="calculate" class="calc__operator-calculate">=</button>
+
+        <p class="calc__input calc__result">Результат</p>
+    </div>
+</section>
+
+
+        <section data-category="numerical" class="container">
+
+            <div class="decor__line"></div>
+            <h2 class="time-calc__title">Калькулятор часу</h2>
+            <div class="time-calc__wrapper">
+
+                <div class="time-calc__controls">
+                    <input class="time-calc__input" placeholder="Введіть число" type="text">
+                    <button class="time-calc__btn">
+                        <svg class="" width="35" height="35">
+                            <use href="./symbols.svg#search"></use>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="decor__mini-line"></div>
+
+                <p class="time-calc__result">0 дн 00:00:00</p>
+                
+            </div>
+        </section>
+
+<section data-category="game" class="container">
+    <div class="decor__line"></div>
+    <div class="dino__btn-wrapper">
+        <h2 class="dino__title">Google динозавр</h2>
+        <button class="dino__btn">Почати</button>
+        <p class="dino__result"></p>
+    </div>
+
+    <div class="dino__wrapper"> 
+        <div class="dino__bg">
+            <img class="dino__img" src="/svg/dino.svg" alt="">
+            <img class="dino__cactus" src="/img/dino__cactus.png" alt="">
+        </div>
+    </div>
+</section>
+
+<section data-category="game" class="container">
+    <div class="decor__line"></div>
+    <h2 class="football__title">Футбол</h2>
+
+    <div class="football__field">
+        <img class="football__ball-img" src="/svg/ball.svg" alt="Rock" width="40" height="40">
+    </div>
+</section>
+
+<section data-category="numerical" class="container">
+    <div class="decor__line"></div>
+    <h2 class="bgstnumber__title">Введіть 3 числа</h2>
+
+    <ul class="bgstnumber__list">
+        <li>
+            <input class="bgstnumber__input-item" placeholder="Введіть число" type="number">
+        </li>
+
+        <li>
+            <input class="bgstnumber__input-item" placeholder="Введіть число" type="number">
+        </li>
+
+        <li>
+            <input class="bgstnumber__input-item" placeholder="Введіть число" type="number">
+        </li>
+    </ul>
+
+    <p class="bgstnumber__result-text">Найбільше число яке ви ввели - none</p>
+</section>
+
+<section data-category="acquaintance" class="container">
+    <div class="decor__line"></div>
+    <h2 class="team__title">Наша команда</h2>
+
+    <div class="team-mmbr__wrapper">
+        <button class="team-mmbr__btn">
+            <img src="/svg/arrow__left.svg" alt="">
+        </button>
+        <div class="team-mmbr__img-wrapper">
+            <img class="team-mmbr__img-item" src="/img/me.jpg" alt="">
+        </div>
+        <button class="team-mmbr__btn">
+            <img src="/svg/arrow__right.svg" alt="">
+        </button>
+    </div>
+
+    <div>
+        <h3 class="team-mmbr__name"></h3>
+        <p class="team-mmbr__info"></p>
+    </div>
+
+    <div class="team-mmbr__indicator-list">
+        <div class="team-mmbr__indicator"></div>
+        <div class="team-mmbr__indicator"></div>
+        <div class="team-mmbr__indicator"></div>
+        <div class="team-mmbr__indicator"></div>
+    </div>
+</section>
+
+<section data-category="acquaintance" class="container">
+    <div class="decor__line"></div>
+    <h2 class="sci__title">Обери вченого/их</h2>
+
+    <ul class="sci__list">
+        <li class="sci__list-element">
+            <p class="sci__info-text"></p>
+        </li>
+        <li class="sci__list-element">
+            <p class="sci__info-text"></p>
+        </li>
+        <li class="sci__list-element">
+            <p class="sci__info-text"></p>
+        </li>
+        <li class="sci__list-element">
+            <p class="sci__info-text"></p>
+        </li>
+        <li class="sci__list-element">
+            <p class="sci__info-text"></p>
+        </li>
+        <li class="sci__list-element">
+            <p class="sci__info-text"></p>
+        </li>
+        <li class="sci__list-element">
+            <p class="sci__info-text"></p>
+        </li>
+        <li class="sci__list-element">
+            <p class="sci__info-text"></p>
+        </li>
+        <li class="sci__list-element">
+            <p class="sci__info-text"></p>
+        </li>
+        <li class="sci__list-element">
+            <p class="sci__info-text"></p>
+        </li>
+        <li class="sci__list-element">
+            <p class="sci__info-text"></p>
+        </li>
+        <li class="sci__list-element">
+            <p class="sci__info-text"></p>
+        </li>
+    </ul>
+
+    <ul class="sci__btn-list">
+        <li class="sci__btn-list-element">
+            <button class="sci__btn-item" data-info="bornInNineteenCentury">Які вчені народилися в 19 ст.</button>
+        </li>
+        <li class="sci__btn-list-element">
+            <button class="sci__btn-item" data-info="sortByAlpha">Відсортувати вчених за алфавітом</button>
+        </li>
+        <li class="sci__btn-list-element">
+            <button class="sci__btn-item" data-info="sortLife">Відсортувати вчених за кількістю прожитих років</button>
+        </li>
+        <li class="sci__btn-list-element">
+            <button class="sci__btn-item" data-info="longestLife">Знайти вченого, який народився найпізніше</button>
+        </li>
+        <li class="sci__btn-list-element">
+            <button class="sci__btn-item" data-info="einsteinYear">Знайти рік народження Albert Einshtein</button>
+        </li>
+        <li class="sci__btn-list-element">
+            <button class="sci__btn-item" data-info="surnameC">Знайти вчених, прізвища яких починаються на на літеру "С"</button>
+        </li>
+        <li class="sci__btn-list-element">
+            <button class="sci__btn-item" data-info="removeNameA">Видалити всіх вчених, ім'я яких починається на "А"</button>
+        </li>
+        <li class="sci__btn-list-element">
+            <button class="sci__btn-item" data-info="minMaxLife">Знайти вченого, який прожив найдовше і вченого, який прожив найменше</button>
+        </li>
+        <li class="sci__btn-list-element">
+            <button class="sci__btn-item" data-info="sameFirstLetter">Знайти вчених, в яких співпадають перші літери імені і прізвища</button>
+        </li>
+    </ul>
+</section>
+
+</main>
+
+<footer class="container__header-footer footer">
+    <img src="/svg/footer__logo.svg" alt="footer__logo">
+    
+    <ul class="footer__contacts-list">
+        <li>
+            <p class="footer__contacts-item">
+                Тел: +38 (123) 456 78 90
+            </p>
+        </li>
+
+        <li>
+            <p class="footer__contacts-item">
+                E-Mail: codingmagic@gmail.com
+            </p>
+        </li>
+
+        <li>
+            <p class="footer__contacts-item">
+                Facebook: CodingMagic 
+            </p>
+        </li>
+
+        <li>
+            <p class="footer__contacts-item">
+                Twitter: CodingMagic 
+            </p>
+        </li>
+
+        <li>
+            <p class="footer__contacts-item">
+                Instagram: CodingMagic
+            </p>
+        </li>
+    </ul>
+
+    <div>
+        <div class="footer__form">
+            <input class="footer__email-input-field" type="email" placeholder="Ваша ел. адреса...">
+            <button class="footer__email-btn-submit">Підписатись</button>
+        </div>
+        <p class="footer__note-text">*Підписавшись, Ви зможете отримувати інформацію про новинки на сайті</p>
+    </div>
+
+    <div class="footer-modal is-hidden" id="footer__modal">
+        <div class="footer-modal__backdrop"></div>
+
+        <div class="footer-modal__content">
+            <button class="footer-modal__close-btn">✕</button>
+            <p class="footer-modal__text">
+                Дякую за підписку!
+            </p>
+            <div class="footer-modal__icons">
+                <svg class="footer-modal__svg footer-modal__sword" width="30" height="30">
+                    <use href="./symbols.svg#sword"></use>
+                </svg>
+                <svg class="footer-modal__svg footer-modal__puzzle" width="30" height="30">
+                    <use href="./symbols.svg#puzzle"></use>
+                </svg>
+                <svg class="footer-modal__svg footer-modal__tictactoe" width="30" height="30">
+                    <use href="./symbols.svg#tictactoe"></use>
+                </svg>
+                <svg class="footer-modal__svg footer-modal__gamedev" width="30" height="30">
+                    <use href="./symbols.svg#gamedev"></use>
+                </svg>
+            </div>
+        </div>
+    </div>
+</footer>
+<link rel="stylesheet" href="/gems/script.js">
+</body>
+</html>
